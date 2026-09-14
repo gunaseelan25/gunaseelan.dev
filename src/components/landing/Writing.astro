@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import SectionHead from "./SectionHead.astro";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getPath } from "@/utils/getPath";
+
+const posts = await getCollection("blog");
+const topPosts = getSortedPosts(posts).slice(0, 2);
+
+const formatWhen = (date: Date) =>
+  date.toLocaleDateString("en", { month: "short", year: "numeric" });
+---
+
+<section id="writing">
+  <SectionHead title="writing" meta="all posts →" metaHref="/posts" />
+
+  <div class="posts reveal" data-delay="1">
+    {
+      topPosts.map((post) => (
+        <a class="post" href={getPath(post.id, post.filePath)}>
+          <div>
+            <div class="post-meta">
+              <span class="source-chip">post</span>
+              {post.data.tags?.[0] && <span>#{post.data.tags[0]}</span>}
+            </div>
+            <h3>{post.data.title}</h3>
+            <div class="excerpt">{post.data.description}</div>
+          </div>
+          <span class="when">{formatWhen(post.data.pubDatetime)}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="posts-more reveal" data-delay="2">
+    <a class="btn" href="/posts" data-magnetic>
+      Show more <IconArrowRight class="arrow" width={14} height={14} />
+    </a>
+  </div>
+</section>

@@ -1,0 +1,180 @@
+---
+import Header from "@/components/Header.astro";
+import StructuredData from "@/components/StructuredData.astro";
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/landing/Hero.astro";
+import About from "@/components/landing/About.astro";
+import Stack from "@/components/landing/Stack.astro";
+import Projects from "@/components/landing/Projects.astro";
+import Experience from "@/components/landing/Experience.astro";
+import GitHubActivity from "@/components/landing/GitHubActivity.astro";
+import Writing from "@/components/landing/Writing.astro";
+import Contact from "@/components/landing/Contact.astro";
+import { SITE } from "@/config";
+import { PROFILE } from "@/data/portfolio";
+// Scoped here so its ~113 selectors do not ship to blog pages.
+import "@/styles/landing.css";
+
+const currentYear = new Date().getFullYear();
+---
+
+<Layout
+  title={`${SITE.title} — Blockchain Engineer`}
+  description={SITE.desc}
+  ogImageAlt={`${SITE.title} — Blockchain Engineer`}
+  markdownURL="/index.md"
+>
+  <StructuredData type="WebSite" data={{}} />
+  <StructuredData type="Person" data={{}} />
+  <Header />
+
+  <main id="main-content" class="landing" data-layout="index">
+    <noscript><style>.landing .reveal { opacity: 1; transform: none; }</style></noscript>
+    <Hero />
+    <About />
+    <Stack />
+    <Projects />
+    <Experience />
+    <GitHubActivity />
+    <Writing />
+    <Contact />
+
+    <footer class="landing-footer">
+      <span>© {currentYear} {PROFILE.name}</span>
+      <span>{PROFILE.domain}</span>
+    </footer>
+  </main>
+</Layout>
+
+<script>
+  /*
+   * Landing interactions.
+   *
+   * `astro:page-load` fires on the initial load as well as on ClientRouter
+   * navigations, so every init must be idempotent: running twice would leave
+   * two typewriter loops writing to the same node.
+   */
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Timing matches the gunaseelan-dev Typewriter: speed 38, hold 1600,
+  // deletion at speed * 0.6.
+  const TYPE_MS = 38;
+  const HOLD_MS = 1600;
+  const DELETE_MS = TYPE_MS * 0.6;
+
+  let typewriterTimer = 0;
+  let revealObserver: IntersectionObserver | null = null;
+
+  function initTypewriter() {
+    const el = document.getElementById("typewriter");
+    if (!el) return;
+    const word = el.querySelector<HTMLElement>(".accent");
+    if (!word) return;
+
+    const words: string[] = JSON.parse(el.dataset.words || "[]");
+    if (!words.length) return;
+
+    // Cancel any loop left over from a previous init.
+    window.clearTimeout(typewriterTimer);
+
+    if (REDUCED) {
+      word.textContent = words[0];
+      return;
+    }
+
+    let i = 0;
+    let n = 0;
+    let deleting = false;
+
+    const step = () => {
+      const current = words[i];
+
+      if (!deleting && n < current.length) {
+        n += 1;
+        word.textContent = current.slice(0, n);
+        typewriterTimer = window.setTimeout(step, TYPE_MS);
+        return;
+      }
+      if (!deleting && n === current.length) {
+        deleting = true;
+        typewriterTimer = window.setTimeout(step, HOLD_MS);
+        return;
+      }
+      if (deleting && n > 0) {
+        n -= 1;
+        word.textContent = current.slice(0, n);
+        typewriterTimer = window.setTimeout(step, DELETE_MS);
+        return;
+      }
+
+      deleting = false;
+      i = (i + 1) % words.length;
+      typewriterTimer = window.setTimeout(step, TYPE_MS);
+    };
+
+    // The first word is server-rendered as a no-JS fallback. Continue from it
+    // (hold, then delete) rather than blanking the headline and retyping it,
+    // which would flash empty on load.
+    n = words[0].length;
+    word.textContent = words[0];
+    step();
+  }
+
+  function initReveal() {
+    const targets = document.querySelectorAll(".landing .reveal");
+    if (!targets.length) return;
+
+    if (REDUCED || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("in"));
+      return;
+    }
+
+    revealObserver?.disconnect();
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    targets.forEach((el) => revealObserver?.observe(el));
+  }
+
+  function initMagnetic() {
+    if (REDUCED) return;
+    const strength = 12;
+
+    document.querySelectorAll<HTMLElement>(".landing [data-magnetic]").forEach((el) => {
+      if (el.dataset.magneticBound) return;
+      el.dataset.magneticBound = "1";
+
+      el.addEventListener("mousemove", (event) => {
+        const rect = el.getBoundingClientRect();
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${(x / rect.width) * strength}px, ${
+          (y / rect.height) * strength
+        }px)`;
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "translate(0, 0)";
+      });
+    });
+  }
+
+  function initLanding() {
+    if (!document.querySelector(".landing")) return;
+    initTypewriter();
+    initReveal();
+    initMagnetic();
+    sessionStorage.setItem("backUrl", "/");
+  }
+
+  // `astro:page-load` covers the initial load too, so this is the only hook.
+  document.addEventListener("astro:page-load", initLanding);
+</script>

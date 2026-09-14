@@ -1,0 +1,23 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { SKILLS } from "@/data/portfolio";
+---
+
+<section class="skills" id="skills">
+  <SectionHead title="stack" />
+
+  <div class="skills-grid reveal">
+    {
+      SKILLS.map((group) => (
+        <>
+          <div class="label">{group.label}</div>
+          <div class="tags">
+            {group.items.map((item) => (
+              <span class="tag">{item}</span>
+            ))}
+          </div>
+        </>
+      ))
+    }
+  </div>
+</section>

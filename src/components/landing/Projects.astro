@@ -1,0 +1,56 @@
+---
+import SectionHead from "./SectionHead.astro";
+import IconExternalLink from "@/assets/icons/IconExternalLink.svg";
+import IconGitHub from "@/assets/icons/IconGitHub.svg";
+import { PROJECTS } from "@/data/portfolio";
+---
+
+<section id="projects">
+  <SectionHead title="selected work" meta={`${PROJECTS.length} projects`} />
+
+  <div class="projects-list">
+    {
+      PROJECTS.map((project, index) => (
+        <article class="project reveal" data-delay={Math.min(index, 4)}>
+          <div class="num">{String(index + 1).padStart(2, "0")}</div>
+          <div class="body">
+            <h3>
+              {project.name}
+              {project.pill && <span class="pill">{project.pill}</span>}
+            </h3>
+            <p>{project.blurb}</p>
+            <div class="stack">
+              {project.stack.map((item) => (
+                <span>{item}</span>
+              ))}
+            </div>
+          </div>
+          <div class="links">
+            {project.live && (
+              <a
+                href={project.live}
+                title={`${project.name} — live`}
+                aria-label={`${project.name} — live`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconExternalLink width={14} height={14} />
+              </a>
+            )}
+            {project.repo && (
+              <a
+                href={project.repo}
+                title={`${project.name} — source`}
+                aria-label={`${project.name} — source`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconGitHub width={14} height={14} />
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

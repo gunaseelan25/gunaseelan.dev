@@ -1,0 +1,830 @@
+/*
+ * Landing page styles.
+ *
+ * Ported from the standalone gunaseelan.dev portfolio (public/portfolio.css),
+ * scoped under `.landing` so none of it leaks into blog pages. Colors come from
+ * the shared tokens in global.css, so the landing follows the site theme toggle.
+ *
+ * Dead rules from the original are intentionally not ported: the hand-rolled
+ * commit heatmap (superseded by the ghchart image), the abandoned client-side
+ * blog search / source filters, and the Medium/Dev.to chip variants.
+ */
+
+.landing {
+  --max-w: 760px;
+  --pad-x: clamp(20px, 5vw, 32px);
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-feature-settings: "ss01", "cv11";
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--pad-x) 96px;
+  width: 100%;
+}
+
+/* Beats the global `section { max-width: 48rem; padding-inline: 1rem }` rule. */
+/*
+ * Ambient glow bleeding down from the top-right.
+ *
+ * Painted as a viewport-fixed pseudo-element rather than a `body` background.
+ * Body is a flex column with no background on `html`, so a background set there
+ * propagates to the canvas and Chrome sizes the gradient to the body box —
+ * which ends the ellipse in a hard seam at its center-x instead of fading out.
+ */
+.landing::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    1200px 600px at 90% -200px,
+    var(--accent-soft),
+    transparent 60%
+  );
+}
+
+.landing section {
+  max-width: none;
+  margin: 0;
+  padding: 72px 0 0;
+  scroll-margin-top: 72px;
+}
+
+.landing section:first-of-type {
+  padding-top: 32px;
+}
+
+.landing h1,
+.landing h2,
+.landing h3,
+.landing h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.landing p {
+  margin: 0 0 0.85em;
+  color: var(--fg-mute);
+}
+
+.landing p:last-child {
+  margin-bottom: 0;
+}
+
+.landing a {
+  color: var(--foreground);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-strong);
+  transition:
+    color 160ms,
+    border-color 160ms;
+}
+
+.landing a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Section headings ---------- */
+
+.landing .section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.landing .section-head h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--fg-faint);
+  font-weight: 500;
+}
+
+.landing .section-head h2::before {
+  content: "§ ";
+  color: var(--accent);
+}
+
+.landing .section-head .meta {
+  font-size: 12px;
+  color: var(--fg-faint);
+}
+
+.landing .section-head a.meta {
+  border: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.landing .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--foreground);
+  white-space: nowrap;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 160ms,
+    background 160ms,
+    color 160ms;
+  will-change: transform;
+}
+
+.landing .btn:hover {
+  border-color: var(--foreground);
+}
+
+.landing .btn.primary {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.landing .btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04130d;
+}
+
+.landing .btn .arrow {
+  transition: transform 200ms ease;
+}
+
+.landing .btn:hover .arrow {
+  transform: translateX(2px);
+}
+
+/* ---------- Hero ---------- */
+
+.landing .hero {
+  padding-top: 56px;
+  padding-bottom: 8px;
+}
+
+.landing .hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.landing .avatar {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.landing .avatar img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: block;
+}
+
+.landing .avatar:hover img {
+  transform: scale(1.04);
+}
+
+.landing .avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+  animation: landing-spin 30s linear infinite;
+  pointer-events: none;
+}
+
+.landing .avatar-status {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-vivid);
+  border: 2px solid var(--background);
+  animation: landing-ping-mini 2s ease-out infinite;
+}
+
+.landing .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  font-size: 12px;
+  color: var(--fg-mute);
+  white-space: nowrap;
+}
+
+.landing .eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-vivid);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: landing-pulse 2.4s ease-in-out infinite;
+}
+
+.landing .hero h1 {
+  font-size: clamp(28px, 5.4vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.landing .hero h1 .accent {
+  color: var(--accent);
+}
+
+.landing .cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1em;
+  background: var(--accent-vivid);
+  vertical-align: -2px;
+  animation: landing-blink 1.05s steps(1) infinite;
+  margin-left: 2px;
+}
+
+.landing .hero .lede {
+  font-size: 15px;
+  color: var(--fg-mute);
+  max-width: 62ch;
+  margin-bottom: 28px;
+}
+
+.landing .cta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.landing .socials {
+  display: flex;
+  gap: 6px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.landing .socials a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--fg-mute);
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 160ms,
+    border-color 160ms;
+}
+
+.landing .socials a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---------- About / now card ---------- */
+
+.landing .about p strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.landing .now-card {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing .now-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    var(--accent-soft) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  animation: landing-shimmer 6s linear infinite;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.landing .now-card .now-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.landing .now-card .ping {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-vivid);
+  flex-shrink: 0;
+}
+
+.landing .now-card .ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-vivid);
+  animation: landing-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.landing .now-card p {
+  font-size: 14px;
+  color: var(--foreground);
+}
+
+/* ---------- Stack ---------- */
+
+.landing .skills-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.landing .skills-grid .label {
+  color: var(--fg-faint);
+  font-size: 12px;
+  padding-top: 4px;
+  text-transform: lowercase;
+}
+
+.landing .skills-grid .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Kills the divider on the last row; depends on the flat sibling structure. */
+.landing .skills-grid > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.landing .tag {
+  font-size: 12px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-elev);
+  color: var(--foreground);
+  white-space: nowrap;
+  transition: all 160ms;
+  cursor: default;
+}
+
+.landing .tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ---------- Projects ---------- */
+
+.landing .projects-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.landing .project {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+  position: relative;
+}
+
+.landing .project .num {
+  font-size: 12px;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.landing .project .body h3 {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.landing .project .body h3 .pill {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 0;
+  font-weight: 500;
+}
+
+.landing .project .body p {
+  font-size: 13.5px;
+  color: var(--fg-mute);
+  margin-bottom: 10px;
+}
+
+.landing .project .stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 11.5px;
+  color: var(--fg-faint);
+  letter-spacing: 0.04em;
+}
+
+.landing .project .stack span::before {
+  content: "· ";
+  color: var(--line-strong);
+  margin-right: 2px;
+}
+
+.landing .project .stack span:first-child::before {
+  content: "";
+  margin-right: 0;
+}
+
+.landing .project .links {
+  display: flex;
+  gap: 6px;
+}
+
+.landing .project .links a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  color: var(--fg-mute);
+}
+
+.landing .project .links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Experience timeline ---------- */
+
+.landing .timeline {
+  border-left: 1px solid var(--border);
+  padding-left: 22px;
+  margin-left: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.landing .timeline-item {
+  position: relative;
+}
+
+.landing .timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 2px solid var(--accent);
+}
+
+.landing .timeline-item.current::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.landing .timeline-item .when {
+  font-size: 11.5px;
+  color: var(--fg-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.landing .timeline-item h3 {
+  font-size: 15px;
+  margin: 2px 0;
+}
+
+.landing .timeline-item .role {
+  font-size: 13px;
+  color: var(--fg-mute);
+  margin-bottom: 12px;
+}
+
+.landing .timeline-item ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landing .timeline-item li {
+  font-size: 13px;
+  color: var(--fg-mute);
+  padding-left: 18px;
+  position: relative;
+}
+
+.landing .timeline-item li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.landing .timeline-item li strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* ---------- GitHub activity ---------- */
+
+.landing .heatmap-card {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: 10px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+.landing .heatmap-card img {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+}
+
+/* ---------- Writing ---------- */
+
+.landing .posts {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.landing .post {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 18px;
+  padding: 16px 0;
+  align-items: baseline;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  transition: padding-left 200ms;
+}
+
+.landing .post:hover {
+  padding-left: 6px;
+  color: inherit;
+}
+
+.landing .post .post-meta {
+  font-size: 11.5px;
+  color: var(--fg-faint);
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+.landing .post .source-chip {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.landing .post h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+  line-height: 1.4;
+  margin-bottom: 4px;
+  transition: color 160ms;
+}
+
+.landing .post:hover h3 {
+  color: var(--accent);
+}
+
+.landing .post .excerpt {
+  font-size: 12.5px;
+  color: var(--fg-mute);
+  line-height: 1.5;
+}
+
+.landing .post .when {
+  font-size: 11px;
+  color: var(--fg-faint);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing .posts-more {
+  text-align: center;
+  padding-top: 24px;
+}
+
+/* ---------- Contact ---------- */
+
+.landing .contact-card {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+}
+
+.landing .contact-card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.landing .contact-card p {
+  color: var(--fg-mute);
+  margin-bottom: 18px;
+}
+
+.landing .contact-card .links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Footer ---------- */
+
+.landing .landing-footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--fg-faint);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.landing .landing-footer a {
+  border: 0;
+  color: var(--fg-mute);
+}
+
+.landing .landing-footer a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+.landing .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.landing .reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing .reveal[data-delay="1"] { transition-delay: 60ms; }
+.landing .reveal[data-delay="2"] { transition-delay: 120ms; }
+.landing .reveal[data-delay="3"] { transition-delay: 180ms; }
+.landing .reveal[data-delay="4"] { transition-delay: 240ms; }
+
+/* ---------- Keyframes ---------- */
+
+@keyframes landing-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes landing-blink {
+  50% { background: transparent; }
+}
+
+@keyframes landing-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes landing-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes landing-ping-mini {
+  0% { box-shadow: 0 0 0 0 var(--accent-soft); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes landing-shimmer {
+  to { background-position: -100% 0; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .landing .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .landing .skills-grid .label {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing .project {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .landing .project .num {
+    display: none;
+  }
+  .landing .project .links {
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .landing .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

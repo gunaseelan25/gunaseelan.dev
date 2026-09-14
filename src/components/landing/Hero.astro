@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import avatarImage from "@/assets/images/avatar.png";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import IconDownload from "@/assets/icons/IconDownload.svg";
+import { SOCIALS } from "@/config";
+import { HERO, PROFILE, RESUME } from "@/data/portfolio";
+import IconBrandX from "@/assets/icons/IconBrandX.svg";
+import IconDevTo from "@/assets/icons/IconDevTo.svg";
+import IconMedium from "@/assets/icons/IconMedium.svg";
+import IconGitHub from "@/assets/icons/IconGitHub.svg";
+import IconLinkedin from "@/assets/icons/IconLinkedin.svg";
+import IconMail from "@/assets/icons/IconMail.svg";
+
+const iconMap = {
+  github: IconGitHub,
+  twitter: IconBrandX,
+  linkedin: IconLinkedin,
+  mail: IconMail,
+  medium: IconMedium,
+  devto: IconDevTo,
+};
+
+const activeSocials = SOCIALS.filter((social) => social.active);
+---
+
+<section class="hero" id="top">
+  <div class="hero-top">
+    <div class="avatar">
+      <Image
+        src={avatarImage}
+        alt={PROFILE.name}
+        width={64}
+        height={64}
+        densities={[1, 2]}
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <span class="avatar-ring"></span>
+      <span class="avatar-status"></span>
+    </div>
+    <span class="eyebrow"><span class="dot"></span>{HERO.eyebrow}</span>
+  </div>
+
+  <h1>
+    {HERO.headlineLead}{" "}
+    <span
+      id="typewriter"
+      data-words={JSON.stringify(HERO.typewriterWords)}
+    ><span class="accent">{HERO.typewriterWords[0]}</span><span class="cursor"></span></span>
+    <br />
+    {HERO.headlineTail}
+  </h1>
+
+  <p class="lede">{HERO.lede}</p>
+
+  <div class="cta">
+    <a class="btn primary" href="#projects" data-magnetic>
+      See the work <IconArrowRight class="arrow" width={14} height={14} />
+    </a>
+    <a
+      class="btn"
+      href={`https://github.com/${PROFILE.github}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-magnetic>github</a
+    >
+    <a class="btn" href="#contact" data-magnetic>get in touch</a>
+    <a
+      class="btn"
+      href={RESUME.href}
+      download
+      data-magnetic
+      title={`Download ${PROFILE.name}'s resume (PDF)`}
+    >
+      resume <IconDownload width={14} height={14} />
+    </a>
+  </div>
+
+  <div class="socials">
+    {
+      activeSocials.map((social) => {
+        const IconComponent = iconMap[social.icon as keyof typeof iconMap];
+        const isExternal = social.href.startsWith("http");
+        return (
+          <a
+            href={social.href}
+            title={social.linkTitle}
+            aria-label={social.linkTitle}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+          >
+            {IconComponent && <IconComponent width={16} height={16} />}
+          </a>
+        );
+      })
+    }
+  </div>
+</section>

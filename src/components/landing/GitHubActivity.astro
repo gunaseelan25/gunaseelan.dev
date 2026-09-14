@@ -1,0 +1,28 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { PROFILE } from "@/data/portfolio";
+
+// The accent hex is baked into the chart URL, so this image does not follow the
+// theme toggle. Matches the source site's behaviour.
+const chartUrl = `https://ghchart.rshah.org/10b981/${PROFILE.github}`;
+const profileUrl = `https://github.com/${PROFILE.github}`;
+---
+
+<section id="commits">
+  <SectionHead
+    title="github activity"
+    meta={`@${PROFILE.github}`}
+    metaHref={profileUrl}
+  />
+
+  <div class="heatmap-card reveal">
+    <img
+      src={chartUrl}
+      alt={`${PROFILE.name}'s GitHub contribution graph`}
+      loading="lazy"
+      decoding="async"
+      width="663"
+      height="104"
+    />
+  </div>
+</section>

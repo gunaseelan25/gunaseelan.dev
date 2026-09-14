@@ -1,0 +1,216 @@
+---
+import { Image } from "astro:assets";
+import avatarImage from "@/assets/images/avatar.png";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconSearch from "@/assets/icons/IconSearch.svg";
+import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import { NAV_LINKS, SITE } from "@/config";
+import { PROFILE } from "@/data/portfolio";
+
+const { pathname } = Astro.url;
+
+// Remove trailing slash from current pathname if exists
+const currentPath = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+
+const isActive = (path: string) => {
+  const currentPathArray = currentPath.split("/").filter((p) => p.trim());
+  const pathArray = path.split("/").filter((p) => p.trim());
+
+  return currentPath === path || currentPathArray[0] === pathArray[0];
+};
+---
+
+<header class="topbar" id="topbar">
+  <a
+    id="skip-to-content"
+    href="#main-content"
+    class="absolute -top-full left-16 z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4"
+  >
+    Skip to content
+  </a>
+
+  <div class="topbar-inner">
+  <a href="/" class="brand" aria-label={`${PROFILE.domain} — home`}>
+    <Image
+      class="brand-mark"
+      src={avatarImage}
+      alt=""
+      width={22}
+      height={22}
+      densities={[1, 2]}
+      format="webp"
+      quality={80}
+      aria-hidden="true"
+    />
+    <span>{PROFILE.domain}</span>
+  </a>
+
+  <nav class="nav" aria-label="Main">
+    {
+      NAV_LINKS.map(({ href, label }) => {
+        const isExternal = /^https?:\/\//.test(href);
+        return (
+          <a
+            href={href}
+            class:list={{ "active-nav": !isExternal && isActive(href) }}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+          >
+            {label}
+          </a>
+        );
+      })
+    }
+
+    <a
+      href="/search"
+      class:list={["icon-link", { "[&>svg]:stroke-accent": isActive("/search") }]}
+      aria-label="search"
+      title="Search"
+    >
+      <IconSearch width={16} height={16} />
+      <span class="sr-only">Search</span>
+    </a>
+
+    {
+      SITE.lightAndDarkMode && (
+        <button
+          id="theme-btn"
+          class="icon-link"
+          title="Toggles light & dark"
+          aria-label="auto"
+          aria-live="polite"
+        >
+          <IconMoon class="absolute scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" width={16} height={16} />
+          <IconSunHigh class="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" width={16} height={16} />
+        </button>
+      )
+    }
+  </nav>
+  </div>
+</header>
+
+<style>
+  /*
+   * The translucent bar spans the full viewport while its contents stay in the
+   * 760px column. A 760px-wide bar would attenuate the page's ambient glow only
+   * across its own width, leaving a visible vertical seam at its edges.
+   */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    background: color-mix(in oklab, var(--background) 78%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px var(--topbar-pad, clamp(20px, 5vw, 32px));
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .topbar.scrolled {
+    border-bottom-color: var(--border);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foreground);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav a,
+  .nav button {
+    font-size: 13px;
+    color: var(--fg-mute);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition:
+      color 160ms,
+      background 160ms;
+  }
+
+  .nav a:hover,
+  .nav button:hover {
+    color: var(--foreground);
+    background: var(--bg-sub);
+  }
+
+  .nav .icon-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .nav .icon-link:hover {
+    background: var(--bg-sub);
+  }
+
+  @media (max-width: 460px) {
+    .topbar-inner {
+      padding-inline: 16px;
+    }
+    .brand span:not(.brand-mark) {
+      display: none;
+    }
+    .nav a,
+    .nav button {
+      padding-inline: 7px;
+    }
+  }
+</style>
+
+<script>
+  // `astro:page-load` fires on the initial load as well as on ClientRouter
+  // navigations, so the scroll handler is bound once and only re-targeted.
+  let boundTopbar: HTMLElement | null = null;
+
+  function onScroll() {
+    boundTopbar?.classList.toggle("scrolled", window.scrollY > 8);
+  }
+
+  function initTopbar() {
+    boundTopbar = document.getElementById("topbar");
+    if (!boundTopbar) return;
+    onScroll();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("astro:page-load", initTopbar);
+</script>

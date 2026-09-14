@@ -1,0 +1,108 @@
+---
+import { SITE, SOCIALS } from "@/config";
+import { PROFILE } from "@/data/portfolio";
+
+export interface Props {
+  type: "BlogPosting" | "Person" | "WebSite" | "BreadcrumbList";
+  data: any;
+}
+
+const { type, data } = Astro.props;
+
+// SITE.website carries a trailing slash; strip it so we can join paths safely.
+const origin = SITE.website.replace(/\/$/, "");
+const avatarUrl = `${origin}/${SITE.ogImage}`;
+const profileUrl = SITE.profile;
+const sameAs = SOCIALS.filter(
+  (social) => social.active && !social.href.startsWith("mailto:")
+).map((social) => social.href);
+
+let structuredData = {};
+
+if (type === "BlogPosting") {
+  structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: data.title,
+    description: data.description,
+    author: {
+      "@type": "Person",
+      name: data.author || SITE.author,
+      url: profileUrl,
+    },
+    datePublished: data.pubDatetime.toISOString(),
+    dateModified: data.modDatetime?.toISOString() || data.pubDatetime.toISOString(),
+    publisher: {
+      "@type": "Person",
+      name: SITE.author,
+      image: avatarUrl,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": data.url,
+    },
+    image: data.ogImage || avatarUrl,
+    articleSection: data.tags?.[0] || "Technology",
+    keywords: data.tags?.join(", ") || "",
+    wordCount: data.wordCount,
+    timeRequired: data.readingTimeMinutes ? `PT${data.readingTimeMinutes}M` : undefined,
+  };
+} else if (type === "BreadcrumbList") {
+  structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: (data.items ?? []).map((item: { name: string; url: string }, i: number) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${origin}${item.url}`,
+    })),
+  };
+} else if (type === "Person") {
+  structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE.author,
+    url: origin,
+    image: avatarUrl,
+    sameAs,
+    jobTitle: "Blockchain Engineer",
+    description: SITE.desc,
+    email: `mailto:${PROFILE.email}`,
+    knowsAbout: [
+      "Blockchain",
+      "Move",
+      "Solidity",
+      "Aptos",
+      "Solana",
+      "Ethereum",
+      "Cross-chain infrastructure",
+      "DeFi",
+      "Smart contracts",
+    ],
+    worksFor: {
+      "@type": "Organization",
+      name: "KanaLabs",
+    },
+  };
+} else if (type === "WebSite") {
+  structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.title,
+    url: origin,
+    description: SITE.desc,
+    author: {
+      "@type": "Person",
+      name: SITE.author,
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${origin}/search?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

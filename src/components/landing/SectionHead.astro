@@ -1,0 +1,31 @@
+---
+export interface Props {
+  title: string;
+  meta?: string;
+  metaHref?: string;
+}
+
+const { title, meta, metaHref } = Astro.props;
+
+// Off-site links open in a new tab so the portfolio isn't lost behind them.
+const isExternal = !!metaHref && /^https?:\/\//.test(metaHref);
+---
+
+<div class="section-head">
+  <h2>{title}</h2>
+  {
+    meta &&
+      (metaHref ? (
+        <a
+          class="meta"
+          href={metaHref}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
+          {meta}
+        </a>
+      ) : (
+        <span class="meta">{meta}</span>
+      ))
+  }
+</div>

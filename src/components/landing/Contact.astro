@@ -1,0 +1,47 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { SOCIALS } from "@/config";
+import IconDownload from "@/assets/icons/IconDownload.svg";
+import { CONTACT, PROFILE, RESUME } from "@/data/portfolio";
+
+const nonMailSocials = SOCIALS.filter(
+  (social) => social.active && !social.href.startsWith("mailto:")
+);
+---
+
+<section id="contact">
+  {/* Every other section carries an h2; without one here the page jumped h1 -> h3. */}
+  <SectionHead title="contact" meta="open to work" />
+
+  <div class="contact-card reveal">
+    <h3>{CONTACT.heading}</h3>
+    <p>{CONTACT.blurb}</p>
+    <div class="links">
+      <a class="btn primary" href={`mailto:${PROFILE.email}`} data-magnetic>
+        {PROFILE.email}
+      </a>
+      {
+        nonMailSocials.map((social) => (
+          <a
+            class="btn"
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+          >
+            {social.name.toLowerCase()}
+          </a>
+        ))
+      }
+      <a
+        class="btn"
+        href={RESUME.href}
+        download
+        data-magnetic
+        title={`Download ${PROFILE.name}'s resume (PDF)`}
+      >
+        resume <IconDownload width={14} height={14} />
+      </a>
+    </div>
+  </div>
+</section>

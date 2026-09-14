@@ -1,0 +1,25 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { EXPERIENCE } from "@/data/portfolio";
+---
+
+<section id="experience">
+  <SectionHead title="experience" meta="where i've shipped" />
+
+  <div class="timeline reveal">
+    {
+      EXPERIENCE.map((entry) => (
+        <div class:list={["timeline-item", { current: entry.current }]}>
+          <div class="when">{entry.when}</div>
+          <h3>{entry.company}</h3>
+          <div class="role">{entry.role}</div>
+          <ul>
+            {entry.bullets.map((bullet) => (
+              <li set:html={bullet} />
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

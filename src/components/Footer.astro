@@ -1,0 +1,30 @@
+---
+import Hr from "./Hr.astro";
+import Socials from "./Socials.astro";
+
+export interface Props {
+  noMarginTop?: boolean;
+}
+
+const { noMarginTop = false } = Astro.props;
+---
+
+<footer class:list={["w-full", { "mt-auto": !noMarginTop }]}>
+  <Hr noPadding />
+  <div
+    class="flex flex-col items-center justify-between py-6 sm:flex-row-reverse sm:py-4"
+  >
+    <Socials centered />
+    <nav aria-label="Footer" class="my-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
+      <a href="/posts" class="hover:text-accent">Posts</a>
+      <a href="/tags" class="hover:text-accent">Tags</a>
+      <a href="/archives" class="hover:text-accent">Archives</a>
+      <a href="/rss.xml" class="hover:text-accent">RSS</a>
+    </nav>
+    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
+      <a href="https://github.com/gunaseelan25" target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+        Content CC BY 4.0 · Code MIT
+      </a>
+    </div>
+  </div>
+</footer>

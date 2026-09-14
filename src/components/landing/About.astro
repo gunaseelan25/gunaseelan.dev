@@ -1,0 +1,17 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { ABOUT_PARAGRAPHS, NOW } from "@/data/portfolio";
+---
+
+<section class="about" id="about">
+  <SectionHead title="about" meta="5+ years · production" />
+
+  <div class="reveal">
+    {ABOUT_PARAGRAPHS.map((paragraph) => <p set:html={paragraph} />)}
+
+    <div class="now-card">
+      <div class="now-label"><span class="ping"></span>currently</div>
+      <p>{NOW}</p>
+    </div>
+  </div>
+</section>
