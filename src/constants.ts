@@ -38,7 +38,7 @@ export const SOCIALS = [
   },
   {
     name: "Mail",
-    href: "mailto:hello@gunaseelan.dev",
+    href: "mailto:gunaon2509@gmail.com",
     linkTitle: `Send an email to ${SITE.title}`,
     icon: "mail",
     active: true,

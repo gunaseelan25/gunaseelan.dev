@@ -1,7 +1,7 @@
 ---
 import SectionHead from "./SectionHead.astro";
 import { SOCIALS } from "@/config";
-import IconDownload from "@/assets/icons/IconDownload.svg";
+import IconExternalLink from "@/assets/icons/IconExternalLink.svg";
 import { CONTACT, PROFILE, RESUME } from "@/data/portfolio";
 
 const nonMailSocials = SOCIALS.filter(
@@ -36,11 +36,12 @@ const nonMailSocials = SOCIALS.filter(
       <a
         class="btn"
         href={RESUME.href}
-        download
+        target="_blank"
+        rel="noopener noreferrer"
         data-magnetic
-        title={`Download ${PROFILE.name}'s resume (PDF)`}
+        title={`Open ${PROFILE.name}'s resume (PDF)`}
       >
-        resume <IconDownload width={14} height={14} />
+        resume <IconExternalLink width={14} height={14} />
       </a>
     </div>
   </div>

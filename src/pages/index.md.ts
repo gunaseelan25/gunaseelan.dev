@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 export const GET: APIRoute = async () => {
   const markdownContent = `# Gunaseelan (@gunaseelan_dev)
 
-Blockchain engineer building cross-chain infrastructure across Aptos, Solana, and EVM.
+Backend and DevOps engineer building payment, trading and real-time systems in TypeScript, Node.js and Kubernetes.
 
 ## Navigation
 
@@ -16,7 +16,7 @@ Blockchain engineer building cross-chain infrastructure across Aptos, Solana, an
 - Twitter: [@gunaseelan_dev](https://x.com/0xgunaseelan)
 - GitHub: [@gunaseelan25](https://github.com/gunaseelan25)
 - LinkedIn: [gunaseelan-dev](https://linkedin.com/in/gunaseelan25)
-- Email: hello@gunaseelan.dev
+- Email: gunaon2509@gmail.com
 
 ---
 

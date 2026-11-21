@@ -33,99 +33,120 @@ export const PROFILE = {
   name: "Gunaseelan",
   domain: "gunaseelan.dev",
   github: "gunaseelan25",
-  email: "hello@gunaseelan.dev",
+  email: "gunaon2509@gmail.com",
 } as const;
 
 export const HERO = {
   // Deliberately undated: a build-derived quarter would keep asserting
   // availability in quarters that are already booked.
-  eyebrow: "available for select contracts",
-  role: "Blockchain Engineer",
+  eyebrow: "open to backend, DevOps & select Web3 roles",
+  role: "Backend & DevOps Engineer",
   /** Cycled by the typewriter in the h1. */
-  typewriterWords: ["cross-chain", "Move-native", "exact-output", "production-grade"],
+  typewriterWords: ["payment", "real-time", "event-driven", "production-grade"],
   headlineLead: "Building",
-  headlineTail: "infrastructure at the edges of consensus.",
-  lede: "I build production-grade decentralized infrastructure across Aptos, Solana, and EVM — DEX aggregators, bridge tooling, and payment rails that settle in under a minute.",
+  headlineTail: "backend systems that move real money.",
+  lede: "I build payment, trading and transaction systems in TypeScript and Node.js, and run them in production on Docker, Kubernetes, AWS and Cloudflare. Most of it shipped in Web3, where correctness moves real money.",
 } as const;
 
 export const NOW =
-  "Building HashPay — a cross-chain payment gateway that settles to any chain in <60s with exact output amounts. QR-based deposits funded from any chain.";
+  "Architecting Vistapex — a prediction-market trading platform with real-time feeds, copy trading and automatic market resolution.";
 
 export const ABOUT_PARAGRAPHS = [
-  "<strong>Blockchain engineer</strong> with 5+ years building production-grade decentralized infrastructure across <strong>Aptos</strong>, <strong>Solana</strong>, and <strong>EVM</strong>. I write Move and Solidity, ship TypeScript backends that don't fall over, and care a lot about the parts of finance that look boring until they're not — settlement, routing, and determinism.",
-  "At <strong>KanaLabs</strong> I've shipped a cross-chain DEX aggregator with multi-path split routing in Move, integrated 10+ DEXs, and built bridge infrastructure across 7+ chains using CCTP v1/v2, Relay, and Across. Before that, derivatives infra at <strong>EthosX</strong> on Arbitrum and BSC — contracts, backend, and the whole frontend.",
-  "Hackathons: ETHIndia · ETHGlobal Singapore · Sui Liquid Staking (shortlisted by the Sui Foundation).",
+  "<strong>Backend and DevOps engineer</strong> with 5+ years on payment, trading and transaction systems in <strong>TypeScript</strong> and <strong>Node.js</strong>. I own services end to end: API design, third-party integrations, <strong>PostgreSQL</strong> and <strong>Redis</strong> data layers, CI/CD and production operations. I enjoy building products from scratch and making complex systems simple to use.",
+  "At <strong>Tradala Trade Solutions</strong> I work on <strong>Xyra Labs</strong> (formerly Kana Labs) and <strong>Vistapex</strong>. I built a merchant payment gateway that settles in under 60 seconds with exact amounts across 10 networks, am a core contributor to a trade-routing API across 10+ liquidity venues, and architected a prediction-market platform on Avalanche. I led the migration from AWS to Hetzner and Cloudflare, running on k3s, GitHub Actions and Prometheus.",
+  "Web3 is where most of this shipped, with Move, Solidity and Rust (Anchor) contracts behind the services. Hackathons: ETHIndia · ETHGlobal Singapore · Sui Liquid Staking (shortlisted by the Sui Foundation).",
 ];
 
 export const SKILLS: SkillGroup[] = [
-  { label: "Smart Contracts", items: ["Move", "Solidity", "Rust", "Anchor"] },
+  { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Bash", "Python"] },
   {
-    label: "Chains",
+    label: "Backend",
     items: [
-      "Aptos",
-      "Solana",
-      "Ethereum",
-      "Arbitrum",
-      "Base",
-      "BSC",
-      "Polygon",
-      "Avalanche",
-      "Sui",
+      "Node.js",
+      "Fastify",
+      "Express",
+      "REST",
+      "WebSockets",
+      "Webhooks",
+      "Job queues",
+      "Worker threads",
     ],
   },
-  { label: "Cross-Chain", items: ["CCTP v1/v2", "Relay", "Across", "Wormhole"] },
+  { label: "Data", items: ["PostgreSQL", "Redis", "MongoDB", "Prisma", "TypeORM"] },
   {
-    label: "DEX & DeFi",
-    items: ["Uniswap V3", "0x", "Paraswap", "ThalaSwap", "Cellana", "Pontem", "Hyperion"],
+    label: "Infrastructure",
+    items: [
+      "Docker",
+      "Kubernetes (k3s, EKS)",
+      "AWS",
+      "GCP",
+      "Hetzner",
+      "Cloudflare",
+      "Caddy",
+      "Traefik",
+    ],
   },
-  { label: "Frontend", items: ["TypeScript", "React", "Next.js", "wagmi", "viem"] },
-  { label: "Tooling", items: ["Hardhat", "Foundry", "GCP/GKE", "Docker", "PostgreSQL"] },
+  {
+    label: "CI/CD & Ops",
+    items: ["GitHub Actions", "Trivy", "Prometheus", "Grafana", "Loki", "Sentry", "K6"],
+  },
+  {
+    label: "Web3",
+    items: [
+      "Solidity",
+      "Move",
+      "Rust (Anchor)",
+      "CCTP",
+      "Relay",
+      "Across",
+      "Polymarket CLOB",
+      "wagmi",
+    ],
+  },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    name: "HashPay",
-    pill: "Building",
-    blurb:
-      "Cross-chain payment gateway that settles to any chain in under 60 seconds with exact output amounts. QR-based deposits let users fund from any chain instantly.",
-    // No links yet: hashpay.xyz still serves a registrar parking page and the
-    // repo is private. Both 404'd/dead-ended for visitors.
-    stack: ["CCTP v2", "Solana PDAs", "0x", "Paraswap", "Move", "TypeScript"],
-  },
-  {
-    name: "KanaAggregator — Aptos DEX Aggregator",
+    name: "Xyra Payment Gateway",
     pill: "Production",
     blurb:
-      "Move smart contracts for multi-path split routing across 10+ Aptos DEXs. Reverse AMM math for exact-output swaps. Parallelized TS aggregator using worker threads.",
-    stack: ["Move", "Aptos", "TypeScript", "Worker Threads"],
+      "Merchant payment gateway that settles in under 60 seconds with exact output amounts, orchestrating CCTP, Relay and Across across 10 networks behind one TypeScript backend. QR deposits and per-user deposit addresses on Alchemy webhooks.",
+    stack: ["TypeScript", "Node.js", "Webhooks", "CCTP", "Relay", "Across"],
+    live: "https://docs.xyralabs.io/payment-api/payment-api-overview",
+  },
+  {
+    name: "Vistapex",
+    pill: "Building",
+    blurb:
+      "Prediction-market trading platform on Avalanche that routes orders to Polymarket's order book. Market resolution service, per-user WebSocket feed, copy trading with risk limits, and k3s deploys with automatic rollback.",
+    stack: ["TypeScript", "WebSockets", "k3s", "GitHub Actions", "Prometheus", "Grafana"],
+  },
+  {
+    name: "Trade-Routing API (KanaAggregator)",
+    pill: "Production",
+    blurb:
+      "Path-finding and order-splitting engine across 10+ liquidity venues with reverse pricing math for exact-output trades. Redis cache layer, worker-thread quote pool with a priority queue, API keys, integrator fees and rate limiting.",
+    stack: ["TypeScript", "Redis", "Worker Threads"],
     live: "https://app.kanalabs.io/swap",
     repo: "https://github.com/kanalabs",
   },
   {
-    name: "Cross-Chain Aggregator",
-    pill: "Production",
-    blurb:
-      "Bridge infrastructure across 7+ chains using CCTP v1/v2, Relay, and Across. Unified TypeScript interfaces over Solana, Aptos, and EVM transaction shapes.",
-    stack: ["CCTP", "Relay", "Across", "Solana", "Aptos", "EVM"],
-    live: "https://app.kanalabs.io",
-    repo: "https://github.com/kanalabs",
-  },
-  {
-    name: "EthosX OperPS",
+    name: "EthosX OPerps",
     pill: "Shipped",
     blurb:
-      "Derivatives trading platform across TradFi & crypto. Led smart contract integration on Arbitrum and BSC, backend trade execution, and full frontend with wagmi.",
-    stack: ["Solidity", "Arbitrum", "BSC", "wagmi", "Node"],
+      "Perpetual options trading platform: trade execution backend in Node.js, full-stack React frontend with wagmi, and Solidity contract integration on Arbitrum and BSC.",
+    stack: ["Node.js", "React", "wagmi", "Solidity", "Arbitrum"],
     live: "https://operps.ethosx.finance",
     repo: "https://github.com/ethosX",
   },
   {
-    name: "Solana Staking & Lending Backend",
-    pill: "Shipped",
+    name: "OBLIQ",
+    pill: "Open source",
     blurb:
-      "Aggregation backend for stake/unstake and lending/borrowing on Solana. Designed and shipped a multi-tier referral system for the Kana product surface.",
-    stack: ["Solana", "Anchor", "TypeScript", "PostgreSQL"],
-    repo: "https://github.com/kanalabs",
+      "Gasless SDK for Solana with 1-click onboarding, sponsored transactions and USDC gas payments.",
+    stack: ["TypeScript", "Solana", "SDK"],
+    live: "https://obliq-demo.vercel.app",
+    repo: "https://github.com/gunaseelan25/OBLIQ",
   },
   {
     name: "Sui Liquid Staking — Hackathon",
@@ -140,35 +161,44 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    when: "Jan 2022 — Present",
-    company: "KanaLabs",
-    role: "Blockchain Engineer",
+    when: "Apr 2024 — Present",
+    company: "Tradala Trade Solutions",
+    role: "Senior Blockchain Developer · Xyra Labs, Vistapex",
     current: true,
     bullets: [
-      "<strong>HashPay</strong> — payment gateway settling to any chain in &lt;60s. CCTP v1/v2 across ETH, Polygon, Avalanche, Base, BSC, Arbitrum, Aptos, Sui, Solana. Exact-out swap logic via 0x buyAmount and Paraswap side=BUY.",
-      "<strong>KanaAggregator</strong> — Move contracts for multi-path split routing across 10+ DEXs (ThalaSwap, Cellana, Pontem, Hyperion, Amnis, Earnium, Cetus, Tappstable). Reverse AMM math for exact-output swaps.",
-      "<strong>Cross-chain aggregator</strong> integrating CCTP, Relay, and Across across 7+ chains. Unified TS interfaces over Solana, Aptos, and EVM.",
-      "<strong>Solana backend</strong> — staking, lending, and a shipped multi-tier referral system.",
+      "<strong>Payment gateway</strong> (live): settles in under 60s with exact amounts across 10 networks via CCTP, Relay and Across; QR deposits and an Alchemy-webhook deposit-address backend.",
+      "<strong>Trade-routing API</strong>: order splitting across 10+ venues, Redis cache layer, worker-thread quote pool, API keys, integrator fees and rate limiting. Wrote the initial transfer relay service (Fastify, PostgreSQL, TypeORM).",
+      "<strong>Vistapex</strong> (Jun 2026 — Present): architected the prediction-market platform: resolution service, WebSocket social feed, copy trading, settlement, PnL and leaderboards.",
+      "<strong>DevOps</strong>: Docker, k3s, GitHub Actions CI/CD with image scanning and automatic rollback, Prometheus and Grafana; led the migration from AWS to Hetzner and Cloudflare.",
     ],
   },
   {
-    when: "2021 — 2022",
-    company: "EthosX",
-    role: "Blockchain & Full-Stack Engineer",
+    when: "Aug 2023 — Sep 2024",
+    company: "Tradala Trade Solutions",
+    role: "Blockchain & Full-Stack Engineer · EthosX",
     bullets: [
-      "Led smart contract integration for derivatives trading on <strong>Arbitrum</strong> and <strong>BSC</strong>.",
-      "Built the backend server for trade execution and position management.",
-      "Developed the full frontend UI with wallet connect and real-time contract interaction using <strong>wagmi</strong>.",
+      "Built <strong>EthosX OPerps</strong>: trade execution backend (Node.js), full-stack frontend (React, wagmi) and Solidity integration on Arbitrum and BSC.",
+    ],
+  },
+  {
+    when: "Dec 2021 — Mar 2024",
+    company: "Tradala Trade Solutions",
+    role: "Software Developer · Kana Labs",
+    bullets: [
+      "Contributed backend services to a DeFi trading platform that processed <strong>2M+ transactions</strong>, served 100K+ users and facilitated $8B+ in volume.",
+      "<strong>KanaAggregator</strong>: production trade-routing engine splitting orders across 10+ venues, with reverse pricing math for exact-output trades and worker-thread TypeScript services.",
+      "Unified TypeScript SDKs over CCTP, Relay and Across across 7+ networks; staking and lending backend (TypeScript, PostgreSQL, Rust with Anchor) with multi-tier referrals.",
     ],
   },
 ];
 
 export const RESUME = {
-  href: "/gunaseelan-resume.pdf",
+  href: "/resume.pdf",
   label: "resume",
 } as const;
 
 export const CONTACT = {
-  heading: "Let's build something settle-able.",
-  blurb: "I'm taking on a small number of contracts and audits. Move, Solidity, or backend.",
+  heading: "Backend work and DevOps.",
+  blurb:
+    "I enjoy building products from scratch and making complex systems simple to use. Open to backend, DevOps and select Web3 roles in payments and infrastructure.",
 } as const;

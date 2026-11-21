@@ -126,10 +126,10 @@ export default defineConfig({
     AstroPWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "Gunaseelan — Blockchain Engineer",
+        name: "Gunaseelan — Backend & DevOps Engineer",
         short_name: "Gunaseelan",
         description:
-          "Blockchain engineer building cross-chain infrastructure across Aptos, Solana, and EVM.",
+          "Backend and DevOps engineer building payment, trading and real-time systems in TypeScript, Node.js and Kubernetes.",
         theme_color: "#10b981",
         background_color: "#0a0b0d",
         display: "standalone",
@@ -163,6 +163,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: "/404",
+        // Navigations to real files (resume.pdf, rss.xml, *.md) must hit the network, not the /404 fallback.
+        navigateFallbackDenylist: [/\/[^/?]+\.[a-z0-9]+(?:\?.*)?$/i],
         // Precache only what a human actually loads. Install icons, OG images
         // (scrapers only) and the lazy-loaded Pagefind UI were ~900KB of the
         // previous 1.6MB manifest.

@@ -36,7 +36,7 @@ export const SITE: Site = {
   website: "https://gunaseelan.dev/",
   author: "Gunaseelan",
   profile: "https://gunaseelan.dev",
-  desc: "Blockchain engineer building cross-chain infrastructure across Aptos, Solana, and EVM.",
+  desc: "Backend and DevOps engineer building payment, trading and real-time systems in TypeScript, Node.js and Kubernetes.",
   title: "Gunaseelan",
   ogImage: "default-og.jpg",
   lightAndDarkMode: true,
@@ -89,7 +89,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "LinkedIn",
   },
   {
-    href: "mailto:hello@gunaseelan.dev",
+    href: "mailto:gunaon2509@gmail.com",
     label: "Email",
   },
   {
