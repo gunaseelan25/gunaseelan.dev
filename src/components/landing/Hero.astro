@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import avatarImage from "@/assets/images/avatar.png";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import IconDownload from "@/assets/icons/IconDownload.svg";
+import IconExternalLink from "@/assets/icons/IconExternalLink.svg";
 import { SOCIALS } from "@/config";
 import { HERO, PROFILE, RESUME } from "@/data/portfolio";
 import IconBrandX from "@/assets/icons/IconBrandX.svg";
@@ -71,11 +71,12 @@ const activeSocials = SOCIALS.filter((social) => social.active);
     <a
       class="btn"
       href={RESUME.href}
-      download
+      target="_blank"
+      rel="noopener noreferrer"
       data-magnetic
-      title={`Download ${PROFILE.name}'s resume (PDF)`}
+      title={`Open ${PROFILE.name}'s resume (PDF)`}
     >
-      resume <IconDownload width={14} height={14} />
+      resume <IconExternalLink width={14} height={14} />
     </a>
   </div>
 
