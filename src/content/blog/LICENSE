@@ -1,0 +1,29 @@
+Content License
+
+Copyright (c) 2025-2026 Gunaseelan
+
+The written content of this site is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+This covers:
+- Blog posts in this folder (src/content/blog/)
+- Images in public/assets/img/ that belong to those posts
+
+You may share and adapt this content, as long as you:
+- Give credit to Gunaseelan, link to the license, and say if you made changes
+- Do not use it for commercial purposes
+
+Code examples inside blog posts may be used under either this license or the
+MIT License in the root LICENSE file, at your choice.
+
+Not covered (all rights reserved, no reuse without permission):
+- public/resume.pdf
+- Personal photos, avatars and logos
+
+Third-party files keep their own licenses:
+- public/fonts/jetbrains-mono-latin.woff2: JetBrains Mono, SIL Open Font
+  License 1.1 (https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt)
+
+Everything else in this repository is code, licensed under the MIT License in
+the root LICENSE file.

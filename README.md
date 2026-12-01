@@ -24,7 +24,7 @@ and EVM. This site hosts my blog and information about my work.
 ├── astro.config.mjs     # Astro configuration
 ├── vercel.json          # Vercel deployment and CSP configuration
 ├── package.json         # Project dependencies and scripts
-└── LICENSE              # Dual license (CC BY 4.0 + MIT)
+└── LICENSE              # MIT license (code)
 ```
 
 ## Commands
@@ -44,12 +44,10 @@ deploy on push.
 
 ## License
 
-This repository uses dual licensing:
+- **Code**: [MIT License](LICENSE)
+- **Blog posts**: [CC BY-NC 4.0](src/content/blog/LICENSE)
 
-- **Documentation & Blog Posts**: Licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/)
-- **Code & Code Snippets**: Licensed under the [MIT License](LICENSE)
-
-See the [LICENSE](LICENSE) file for full details.
+The resume and personal images are not covered and may not be reused.
 
 ## Special Thanks
 
