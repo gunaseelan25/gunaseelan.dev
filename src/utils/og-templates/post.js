@@ -144,6 +144,8 @@ export default async (post) => {
             type: "div",
             props: {
               style: {
+                // Positioned so it paints above the absolute shadow box (newer satori follows CSS paint order).
+                position: "relative",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
