@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
 import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import remarkToc from "remark-toc";
@@ -41,7 +42,7 @@ const POST_DATES = (() => {
   }
   return map;
 })();
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration } from "@vite-pwa/astro";
 
 // https://astro.build/config
 export default defineConfig({
@@ -49,12 +50,14 @@ export default defineConfig({
   trailingSlash: "never",
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   markdown: {
-    remarkPlugins: [
-      remarkToc,
-      // @ts-ignore - TypeScript has issues with remark plugin tuple syntax
-      [remarkCollapse, { test: "Table of contents" }],
-      remarkLazyLoadImages,
-    ],
+    processor: unified({
+      remarkPlugins: [
+        remarkToc,
+        // @ts-ignore - TypeScript has issues with remark plugin tuple syntax
+        [remarkCollapse, { test: "Table of contents" }],
+        remarkLazyLoadImages,
+      ],
+    }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes
       themes: { light: "min-light", dark: "night-owl" },
@@ -123,7 +126,7 @@ export default defineConfig({
         return item;
       },
     }),
-    AstroPWA({
+    AstroPWAIntegration({
       registerType: "autoUpdate",
       manifest: {
         name: "Gunaseelan — Backend & DevOps Engineer",
@@ -161,7 +164,7 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      generateSW: {
         navigateFallback: "/404",
         // Navigations to real files (resume.pdf, rss.xml, *.md) must hit the network, not the /404 fallback.
         navigateFallbackDenylist: [/\/[^/?]+\.[a-z0-9]+(?:\?.*)?$/i],
