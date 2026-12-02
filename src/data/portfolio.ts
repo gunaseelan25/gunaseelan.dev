@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
     blurb:
       "Merchant payment gateway that settles in under 60 seconds with exact output amounts, orchestrating CCTP, Relay and Across across 10 networks behind one TypeScript backend. QR deposits and per-user deposit addresses on Alchemy webhooks.",
     stack: ["TypeScript", "Node.js", "Webhooks", "CCTP", "Relay", "Across"],
-    live: "https://docs.xyralabs.io/payment-api/payment-api-overview",
+    live: "https://xyra.trade/swap",
   },
   {
     name: "Vistapex",
@@ -120,6 +120,7 @@ export const PROJECTS: Project[] = [
     blurb:
       "Prediction-market trading platform on Avalanche that routes orders to Polymarket's order book. Market resolution service, per-user WebSocket feed, copy trading with risk limits, and k3s deploys with automatic rollback.",
     stack: ["TypeScript", "WebSockets", "k3s", "GitHub Actions", "Prometheus", "Grafana"],
+    live: "https://www.vistapex.trade",
   },
   {
     name: "Trade-Routing API (KanaAggregator)",
@@ -127,7 +128,7 @@ export const PROJECTS: Project[] = [
     blurb:
       "Path-finding and order-splitting engine across 10+ liquidity venues with reverse pricing math for exact-output trades. Redis cache layer, worker-thread quote pool with a priority queue, API keys, integrator fees and rate limiting.",
     stack: ["TypeScript", "Redis", "Worker Threads"],
-    live: "https://app.kanalabs.io/swap",
+    live: "https://xyra.trade/swap",
     repo: "https://github.com/kanalabs",
   },
   {

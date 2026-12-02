@@ -45,12 +45,12 @@ export const SITE: Site = {
   scheduledPostMargin: 15 * 60 * 1000,
   showArchives: true,
   showBackButton: true,
-  // Off while gunaseelan25/gunaseelan-dev is private — the edit URL 404s for
+  // Off while gunaseelan25/gunaseelan.dev is private — the edit URL 404s for
   // every visitor. Flip back to true once the repo is public.
   editPost: {
     enabled: false,
     text: "Edit on GitHub",
-    url: "https://github.com/gunaseelan25/gunaseelan-dev/edit/main/",
+    url: "https://github.com/gunaseelan25/gunaseelan.dev/edit/main/",
   },
   dynamicOgImage: true,
   lang: "en",
