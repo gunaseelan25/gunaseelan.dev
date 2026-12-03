@@ -12,12 +12,20 @@ import { EXPERIENCE } from "@/data/portfolio";
         <div class:list={["timeline-item", { current: entry.current }]}>
           <div class="when">{entry.when}</div>
           <h3>{entry.company}</h3>
-          <div class="role">{entry.role}</div>
-          <ul>
-            {entry.bullets.map((bullet) => (
-              <li set:html={bullet} />
-            ))}
-          </ul>
+          {entry.roles.map((role) => (
+            <div class="position">
+              <div class="position-head">
+                <h4>{role.title}</h4>
+                <span class="when">{role.when}</span>
+              </div>
+              {role.products && <div class="role">{role.products}</div>}
+              <ul>
+                {role.bullets.map((bullet) => (
+                  <li set:html={bullet} />
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       ))
     }
