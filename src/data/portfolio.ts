@@ -20,13 +20,19 @@ export interface Project {
   repo?: string;
 }
 
+export interface ExperienceRole {
+  title: string;
+  when: string;
+  products?: string;
+  /** Bullets contain inline <strong> markup and are rendered with `set:html`. */
+  bullets: string[];
+}
+
 export interface ExperienceEntry {
   when: string;
   company: string;
-  role: string;
   current?: boolean;
-  /** Bullets contain inline <strong> markup and are rendered with `set:html`. */
-  bullets: string[];
+  roles: ExperienceRole[];
 }
 
 export const PROFILE = {
@@ -162,33 +168,32 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
-    when: "Apr 2024 — Present",
+    when: "Dec 2021 — Present",
     company: "Tradala Trade Solutions",
-    role: "Senior Blockchain Developer · Xyra Labs, Vistapex",
     current: true,
-    bullets: [
-      "<strong>Payment gateway</strong> (live): settles in under 60s with exact amounts across 10 networks via CCTP, Relay and Across; QR deposits and an Alchemy-webhook deposit-address backend.",
-      "<strong>Trade-routing API</strong>: order splitting across 10+ venues, Redis cache layer, worker-thread quote pool, API keys, integrator fees and rate limiting. Wrote the initial transfer relay service (Fastify, PostgreSQL, TypeORM).",
-      "<strong>Vistapex</strong> (Jun 2026 — Present): architected the prediction-market platform: resolution service, WebSocket social feed, copy trading, settlement, PnL and leaderboards.",
-      "<strong>DevOps</strong>: Docker, k3s, GitHub Actions CI/CD with image scanning and automatic rollback, Prometheus and Grafana; led the migration from AWS to Hetzner and Cloudflare.",
-    ],
-  },
-  {
-    when: "Aug 2023 — Sep 2024",
-    company: "Tradala Trade Solutions",
-    role: "Blockchain & Full-Stack Engineer · EthosX",
-    bullets: [
-      "Built <strong>EthosX OPerps</strong>: trade execution backend (Node.js), full-stack frontend (React, wagmi) and Solidity integration on Arbitrum and BSC.",
-    ],
-  },
-  {
-    when: "Dec 2021 — Mar 2024",
-    company: "Tradala Trade Solutions",
-    role: "Software Developer · Kana Labs",
-    bullets: [
-      "Contributed backend services to a DeFi trading platform that processed <strong>2M+ transactions</strong>, served 100K+ users and facilitated $8B+ in volume.",
-      "<strong>KanaAggregator</strong>: production trade-routing engine splitting orders across 10+ venues, with reverse pricing math for exact-output trades and worker-thread TypeScript services.",
-      "Unified TypeScript SDKs over CCTP, Relay and Across across 7+ networks; staking and lending backend (TypeScript, PostgreSQL, Rust with Anchor) with multi-tier referrals.",
+    roles: [
+      {
+        title: "Senior Blockchain Developer",
+        when: "Apr 2024 — Present",
+        products: "Xyra Labs (formerly Kana Labs) and Vistapex",
+        bullets: [
+          "<strong>Payment gateway</strong> (live): settles in under 60s with exact amounts across 10 networks via CCTP, Relay and Across; QR deposits and an Alchemy-webhook deposit-address backend.",
+          "<strong>Trade-routing API</strong>: order splitting across 10+ venues, Redis cache layer, worker-thread quote pool, API keys, integrator fees and rate limiting. Wrote the initial transfer relay service (Fastify, PostgreSQL, TypeORM).",
+          "<strong>Vistapex</strong> (Jun 2026 — Present): architected the prediction-market platform: resolution service, WebSocket social feed, copy trading, settlement, PnL and leaderboards.",
+          "<strong>DevOps</strong>: Docker, k3s, GitHub Actions CI/CD with image scanning and automatic rollback, Prometheus and Grafana; led the migration from AWS to Hetzner and Cloudflare.",
+        ],
+      },
+      {
+        title: "Software Developer",
+        when: "Dec 2021 — Mar 2024",
+        products: "Kana Labs (now Xyra Labs)",
+        bullets: [
+          "Built backend services for a DeFi trading platform that processed <strong>2M+ transactions</strong>, served 100K+ users and facilitated $8B+ in volume.",
+          "<strong>KanaAggregator</strong>: production trade-routing engine splitting orders across 10+ venues, with reverse pricing math for exact-output trades and worker-thread TypeScript services.",
+          "Unified TypeScript SDKs over CCTP, Relay and Across across 7+ networks; staking and lending backend (TypeScript, PostgreSQL, Rust with Anchor) with multi-tier referrals.",
+          "<strong>EthosX OPerps</strong> (client project, Aug 2023 — Sep 2024): perpetual options platform with a Node.js trade execution backend, React and wagmi frontend, and Solidity integration on Arbitrum and BSC.",
+        ],
+      },
     ],
   },
 ];

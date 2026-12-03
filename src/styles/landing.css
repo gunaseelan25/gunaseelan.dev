@@ -562,10 +562,32 @@
   margin: 2px 0;
 }
 
+.landing .timeline-item .position {
+  margin-top: 16px;
+}
+
+.landing .timeline-item .position + .position {
+  margin-top: 24px;
+}
+
+.landing .timeline-item .position-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+}
+
+.landing .timeline-item h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
 .landing .timeline-item .role {
   font-size: 13px;
   color: var(--fg-mute);
-  margin-bottom: 12px;
+  margin: 2px 0 12px;
 }
 
 .landing .timeline-item ul {
